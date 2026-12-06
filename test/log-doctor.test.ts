@@ -30,7 +30,7 @@ describe('log de auditoría y doctor', () => {
   it('registra llamadas sin guardar valores de argumentos ni de respuesta y rota al superar el límite', async () => {
     const home = mkHome();
     const secretSubject = 'MATERIA_SECRETA_999';
-    const secretGrade = 98;
+    const secretGrade = 98.42;
 
     const server = createMcpServer({ homeDir: home });
     const client = new Client({ name: 'audit-test', version: '0.1.0' });
@@ -55,6 +55,8 @@ describe('log de auditoría y doctor', () => {
 
     const entries = readRecentAuditEntries(50, home);
     expect(entries).toHaveLength(2);
+    expect(Object.keys(entries[0]).sort()).toEqual(['args_keys', 'ms', 'ok', 'tool', 'ts']);
+    expect(Object.keys(entries[1]).sort()).toEqual(['args_keys', 'ms', 'ok', 'tool', 'ts']);
     expect(entries[0]).toMatchObject({ tool: 'get_schedule', args_keys: ['day'], ok: false });
     expect(entries[1]).toMatchObject({ tool: 'what_if_average', args_keys: ['grades'], ok: false });
 
