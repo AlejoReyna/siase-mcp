@@ -20,6 +20,7 @@ export const ALL_TOOLS = [
   'get_notices',
   'get_nexus_courses',
   'get_nexus_activities',
+  'get_nexus_activity_detail',
   'get_kardex_summary',
   'get_grades',
   'get_nexus_grades',
@@ -32,7 +33,8 @@ export const DEFAULT_ENABLED_TOOLS: readonly ToolName[] = [
   'get_schedule',
   'get_notices',
   'get_nexus_courses',
-  'get_nexus_activities'
+  'get_nexus_activities',
+  'get_nexus_activity_detail'
 ];
 
 interface ToolSpec {
@@ -94,6 +96,25 @@ export const TOOL_SPECS: readonly ToolSpec[] = [
         courseId: { type: 'integer', minimum: 1 },
         status: { type: 'string', enum: ['pending', 'submitted', 'all'], default: 'pending' },
         upcomingDays: { type: 'integer', minimum: 1, maximum: 90 }
+      },
+      additionalProperties: false
+    },
+    defaultEnabled: true
+  },
+  {
+    name: 'get_nexus_activity_detail',
+    description:
+      'Regresa el detalle completo y las instrucciones oficiales en texto de una actividad, evidencia o PIA de Nexus.',
+    schema: z.object({
+      activityId: z.number().int().positive(),
+      courseId: z.number().int().positive().optional()
+    }).strict(),
+    inputSchema: {
+      type: 'object',
+      required: ['activityId'],
+      properties: {
+        activityId: { type: 'integer', minimum: 1 },
+        courseId: { type: 'integer', minimum: 1 }
       },
       additionalProperties: false
     },

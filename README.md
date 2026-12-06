@@ -86,6 +86,7 @@ Todas las herramientas son de **solo lectura**. Las marcadas como **OFF** vienen
 | `get_notices` | `{ limit?: 1..20 }` (default `5`) | Avisos oficiales: título, fecha e indicador de importante | **ON** |
 | `get_nexus_courses` | `{}` | Cursos activos en Nexus (UANL): id, nombre, modalidad y fechas | **ON** |
 | `get_nexus_activities` | `{ courseId?: number, status?: "pending"\|"submitted"\|"all", upcomingDays?: 1..90 }` | Actividades, evidencias, PIAs y exámenes en Nexus con fecha límite y estatus de entrega (sin calificaciones) | **ON** |
+| `get_nexus_activity_detail` | `{ activityId: number, courseId?: number }` | Instrucciones oficiales en texto, etapa, ponderación y fecha límite de una actividad de Nexus | **ON** |
 | `get_kardex_summary` | `{}` | Créditos aprobados/totales, promedio, semestre actual y conteos de aprobadas/reprobadas/pendientes | **OFF** |
 | `get_grades` | `{ semester?: number }` | Materias con calificación y oportunidad en SIASE | **OFF** |
 | `get_nexus_grades` | `{ courseId?: number }` | Calificaciones y ponderación de evidencias, PIAs y exámenes evaluados en Nexus | **OFF** |

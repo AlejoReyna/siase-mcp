@@ -93,7 +93,8 @@ describe('servidor MCP (server.ts)', () => {
       'get_schedule',
       'get_notices',
       'get_nexus_courses',
-      'get_nexus_activities'
+      'get_nexus_activities',
+      'get_nexus_activity_detail'
     ]);
 
     setToolEnabled('get_kardex_summary', true, tmpHome);
@@ -106,6 +107,7 @@ describe('servidor MCP (server.ts)', () => {
       'get_notices',
       'get_nexus_courses',
       'get_nexus_activities',
+      'get_nexus_activity_detail',
       'get_kardex_summary',
       'what_if_average'
     ]);
@@ -155,6 +157,7 @@ describe('servidor MCP (server.ts)', () => {
       { name: 'get_nexus_courses', arguments: {} },
       { name: 'get_nexus_activities', arguments: {} },
       { name: 'get_nexus_activities', arguments: { courseId: 101, status: 'all', upcomingDays: 14 } },
+      { name: 'get_nexus_activity_detail', arguments: { activityId: 1, courseId: 101 } },
       { name: 'get_kardex_summary', arguments: {} },
       { name: 'get_grades', arguments: {} },
       { name: 'get_grades', arguments: { semester: 4 } },
@@ -185,6 +188,8 @@ describe('servidor MCP (server.ts)', () => {
       { name: 'get_nexus_activities', arguments: { status: 'overdue' } },
       { name: 'get_nexus_activities', arguments: { upcomingDays: 120 } },
       { name: 'get_nexus_activities', arguments: { courseId: -1 } },
+      { name: 'get_nexus_activity_detail', arguments: {} },
+      { name: 'get_nexus_activity_detail', arguments: { activityId: 0 } },
       { name: 'get_kardex_summary', arguments: { foo: 'bar' } },
       { name: 'get_grades', arguments: { semester: 0 } },
       { name: 'get_grades', arguments: { semester: '3' } },
