@@ -18,8 +18,11 @@ export const ALL_TOOLS = [
   'get_next_class',
   'get_schedule',
   'get_notices',
+  'get_nexus_courses',
+  'get_nexus_activities',
   'get_kardex_summary',
   'get_grades',
+  'get_nexus_grades',
   'what_if_average'
 ] as const;
 
@@ -27,7 +30,9 @@ export type ToolName = (typeof ALL_TOOLS)[number];
 export const DEFAULT_ENABLED_TOOLS: readonly ToolName[] = [
   'get_next_class',
   'get_schedule',
-  'get_notices'
+  'get_notices',
+  'get_nexus_courses',
+  'get_nexus_activities'
 ];
 
 interface ToolSpec {
@@ -67,6 +72,34 @@ export const TOOL_SPECS: readonly ToolSpec[] = [
     defaultEnabled: true
   },
   {
+    name: 'get_nexus_courses',
+    description:
+      'Regresa tus cursos activos en Nexus (UANL): id, nombre, modalidad y fechas de inicio y fin.',
+    schema: z.object({}).strict(),
+    inputSchema: EMPTY_OBJ_SCHEMA,
+    defaultEnabled: true
+  },
+  {
+    name: 'get_nexus_activities',
+    description:
+      'Regresa actividades, evidencias, PIAs y exámenes de Nexus con fecha límite, ponderación y estatus de entrega (sin calificaciones).',
+    schema: z.object({
+      courseId: z.number().int().positive().optional(),
+      status: z.enum(['pending', 'submitted', 'all']).default('pending'),
+      upcomingDays: z.number().int().min(1).max(90).optional()
+    }).strict(),
+    inputSchema: {
+      type: 'object',
+      properties: {
+        courseId: { type: 'integer', minimum: 1 },
+        status: { type: 'string', enum: ['pending', 'submitted', 'all'], default: 'pending' },
+        upcomingDays: { type: 'integer', minimum: 1, maximum: 90 }
+      },
+      additionalProperties: false
+    },
+    defaultEnabled: true
+  },
+  {
     name: 'get_kardex_summary',
     description:
       'Regresa el resumen de tu kardex de SIASE: créditos aprobados/totales, promedio, semestre actual y conteos de aprobadas, reprobadas y pendientes.',
@@ -80,6 +113,14 @@ export const TOOL_SPECS: readonly ToolSpec[] = [
       'Regresa tus materias con calificación y oportunidad de SIASE, opcionalmente filtradas por número de semestre.',
     schema: z.object({ semester: z.number().int().min(1).max(20).optional() }).strict(),
     inputSchema: { type: 'object', properties: { semester: { type: 'integer', minimum: 1, maximum: 20 } }, additionalProperties: false },
+    defaultEnabled: false
+  },
+  {
+    name: 'get_nexus_grades',
+    description:
+      'Regresa las calificaciones y ponderaciones de tus evidencias, PIAs y exámenes evaluados en Nexus, opcionalmente filtradas por curso.',
+    schema: z.object({ courseId: z.number().int().positive().optional() }).strict(),
+    inputSchema: { type: 'object', properties: { courseId: { type: 'integer', minimum: 1 } }, additionalProperties: false },
     defaultEnabled: false
   },
   {

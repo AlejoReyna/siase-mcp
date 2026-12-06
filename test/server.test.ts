@@ -88,7 +88,13 @@ describe('servidor MCP (server.ts)', () => {
     cleanups.push(close);
 
     const initial = await client.listTools();
-    expect(initial.tools.map((t) => t.name)).toEqual(['get_next_class', 'get_schedule', 'get_notices']);
+    expect(initial.tools.map((t) => t.name)).toEqual([
+      'get_next_class',
+      'get_schedule',
+      'get_notices',
+      'get_nexus_courses',
+      'get_nexus_activities'
+    ]);
 
     setToolEnabled('get_kardex_summary', true, tmpHome);
     setToolEnabled('what_if_average', true, tmpHome);
@@ -98,6 +104,8 @@ describe('servidor MCP (server.ts)', () => {
       'get_next_class',
       'get_schedule',
       'get_notices',
+      'get_nexus_courses',
+      'get_nexus_activities',
       'get_kardex_summary',
       'what_if_average'
     ]);
@@ -125,6 +133,7 @@ describe('servidor MCP (server.ts)', () => {
 
     setToolEnabled('get_kardex_summary', true, tmpHome);
     setToolEnabled('get_grades', true, tmpHome);
+    setToolEnabled('get_nexus_grades', true, tmpHome);
     setToolEnabled('what_if_average', true, tmpHome);
 
     const mock = await startMockSocket(tmpHome, 'tok-test', ({ tool, args }) => ({
@@ -143,9 +152,14 @@ describe('servidor MCP (server.ts)', () => {
       { name: 'get_schedule', arguments: { day: 'mie' } },
       { name: 'get_notices', arguments: {} },
       { name: 'get_notices', arguments: { limit: 10 } },
+      { name: 'get_nexus_courses', arguments: {} },
+      { name: 'get_nexus_activities', arguments: {} },
+      { name: 'get_nexus_activities', arguments: { courseId: 101, status: 'all', upcomingDays: 14 } },
       { name: 'get_kardex_summary', arguments: {} },
       { name: 'get_grades', arguments: {} },
       { name: 'get_grades', arguments: { semester: 4 } },
+      { name: 'get_nexus_grades', arguments: {} },
+      { name: 'get_nexus_grades', arguments: { courseId: 101 } },
       { name: 'what_if_average', arguments: { grades: [{ subject: 'Redes', grade: 95 }] } }
     ];
     for (const call of validCalls) {
@@ -167,9 +181,14 @@ describe('servidor MCP (server.ts)', () => {
       { name: 'get_notices', arguments: { limit: 0 } },
       { name: 'get_notices', arguments: { limit: 25 } },
       { name: 'get_notices', arguments: { limit: 2.5 } },
+      { name: 'get_nexus_courses', arguments: { extra: true } },
+      { name: 'get_nexus_activities', arguments: { status: 'overdue' } },
+      { name: 'get_nexus_activities', arguments: { upcomingDays: 120 } },
+      { name: 'get_nexus_activities', arguments: { courseId: -1 } },
       { name: 'get_kardex_summary', arguments: { foo: 'bar' } },
       { name: 'get_grades', arguments: { semester: 0 } },
       { name: 'get_grades', arguments: { semester: '3' } },
+      { name: 'get_nexus_grades', arguments: { courseId: 0 } },
       { name: 'what_if_average', arguments: { grades: [] } },
       { name: 'what_if_average', arguments: { grades: [{ subject: '', grade: 90 }] } },
       { name: 'what_if_average', arguments: { grades: [{ subject: 'Mate', grade: 105 }] } },

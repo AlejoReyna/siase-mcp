@@ -84,8 +84,11 @@ Todas las herramientas son de **solo lectura**. Las marcadas como **OFF** vienen
 | `get_next_class` | `{}` | Siguiente clase del día (materia, hora inicio/fin, aula, grupo, minutos que faltan) o `null` | **ON** |
 | `get_schedule` | `{ day?: "lun".."sab" }` | Clases del día indicado o de toda la semana | **ON** |
 | `get_notices` | `{ limit?: 1..20 }` (default `5`) | Avisos oficiales: título, fecha e indicador de importante | **ON** |
+| `get_nexus_courses` | `{}` | Cursos activos en Nexus (UANL): id, nombre, modalidad y fechas | **ON** |
+| `get_nexus_activities` | `{ courseId?: number, status?: "pending"\|"submitted"\|"all", upcomingDays?: 1..90 }` | Actividades, evidencias, PIAs y exámenes en Nexus con fecha límite y estatus de entrega (sin calificaciones) | **ON** |
 | `get_kardex_summary` | `{}` | Créditos aprobados/totales, promedio, semestre actual y conteos de aprobadas/reprobadas/pendientes | **OFF** |
-| `get_grades` | `{ semester?: number }` | Materias con calificación y oportunidad | **OFF** |
+| `get_grades` | `{ semester?: number }` | Materias con calificación y oportunidad en SIASE | **OFF** |
+| `get_nexus_grades` | `{ courseId?: number }` | Calificaciones y ponderación de evidencias, PIAs y exámenes evaluados en Nexus | **OFF** |
 | `what_if_average` | `{ grades: [{ subject, grade }] }` | Promedio proyectado (cálculo local) | **OFF** |
 
 Para activar o desactivar herramientas en cualquier momento:
@@ -135,6 +138,7 @@ El código completo en `src/` son 5 archivos pequeños (~1,000 líneas en total)
 - *«¿Cuál es mi siguiente clase hoy y en qué salón es?»*
 - *«Muéstrame mi horario del miércoles y dime qué huecos libres tengo.»*
 - *«¿Hay algún aviso importante reciente en SIASE?»*
+- *«¿Qué evidencias o PIAs me faltan por entregar en Nexus esta semana?»*
 - *(Con `get_kardex_summary` activo)* *«¿Cuántos créditos me faltan y cuál es mi promedio actual?»*
 - *(Con `what_if_average` activo)* *«Si saco 95 en Redes y 90 en Sistemas Operativos, ¿en cuánto quedaría mi promedio?»*
 
